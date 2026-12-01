@@ -11,7 +11,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PyVista 0.50.dev0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-01 03:01+0000\n"
+"POT-Creation-Date: 2026-11-30 19:47+0000\n"
 "PO-Revision-Date: 2026-08-10 20:23+0000\n"
 "Last-Translator: Tetsuo Koyama <tkoyama010@gmail.com>, 2026\n"
 "Language-Team: Japanese (https://app.transifex.com/tkoyama010/teams/112279/ja/)\n"
@@ -1646,10 +1646,18 @@ msgstr ""
 "また、docstringによって生成された画像に対しても追加のテストが行われる。 詳しくは `ドキュメント画像の回帰テスト`_ を参照のこと。"
 
 #: ../../pyvista/CONTRIBUTING.rst:1222
+msgid ""
+"The macOS docstring job sets ``_PYVISTA_DOCTEST_SKIP_SHOW=true``, so "
+"``Plotter.show()`` closes the plotter instead of rendering. GitHub's macOS "
+"runners have no GPU, and rendering on their software renderer takes the job "
+"from about 2 to 25 minutes. Set the same variable to skip rendering locally."
+msgstr ""
+
+#: ../../pyvista/CONTRIBUTING.rst:1229
 msgid "Type Checking"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1223
+#: ../../pyvista/CONTRIBUTING.rst:1230
 msgid ""
 "PyVista uses `mypy <https://mypy.readthedocs.io/>`_ for static type "
 "checking. Configuration lives in the ``[tool.mypy]`` section of "
@@ -1661,11 +1669,11 @@ msgstr ""
 msgid "mypy"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1253
+#: ../../pyvista/CONTRIBUTING.rst:1260
 msgid "Typing Tests"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1254
+#: ../../pyvista/CONTRIBUTING.rst:1261
 msgid ""
 "Mypy only sees the annotations, so a hint can be wrong without Mypy "
 "noticing: the annotated type and the type a function actually returns may "
@@ -1674,26 +1682,26 @@ msgid ""
 " between them fails."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1259
+#: ../../pyvista/CONTRIBUTING.rst:1266
 msgid "Install the regular test requirements with:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1265
+#: ../../pyvista/CONTRIBUTING.rst:1272
 msgid "The tests can be executed with:"
 msgstr "テストは次のようにして実行することができます:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1292
+#: ../../pyvista/CONTRIBUTING.rst:1299
 msgid "Writing a Case"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1293
+#: ../../pyvista/CONTRIBUTING.rst:1300
 msgid ""
 "Cases live in ``tests/typing/cases``, under ``core``, ``plotting`` or "
 "``examples`` after the subpackage of the callable they exercise. A case is "
 "one line: an expression, and the type it should have."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1303
+#: ../../pyvista/CONTRIBUTING.rst:1310
 msgid ""
 "``assert_types`` comes from `type-assert <https://github.com/user27182/type-"
 "assert>`_ and is two things at once. To Mypy it is "
@@ -1705,7 +1713,7 @@ msgid ""
 "once is enough for both, and a case only passes if the two agree."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1311
+#: ../../pyvista/CONTRIBUTING.rst:1318
 msgid ""
 "Write the expected type as an ordinary expression, such as ``pv.PolyData``, "
 "``pv.PolyData | pv.ImageData``, ``list[tuple[str, DataSet]]``, rather than "
@@ -1714,7 +1722,7 @@ msgid ""
 "fresh ``MultiBlock``."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1316
+#: ../../pyvista/CONTRIBUTING.rst:1323
 msgid ""
 "Each file holds the cases of one callable and is named after it: "
 "``clip_scalar.py``, ``principal_axes.py``. A method takes its class as a "
@@ -1726,24 +1734,24 @@ msgid ""
 "``examples/download_loaders.py`` covers them together."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1324
+#: ../../pyvista/CONTRIBUTING.rst:1331
 msgid ""
 "The directory carries its own ``ruff.toml`` raising the line length, so a "
 "case stays on one line however long it gets."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1328
+#: ../../pyvista/CONTRIBUTING.rst:1335
 msgid "How the Cases Run"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1329
+#: ../../pyvista/CONTRIBUTING.rst:1336
 msgid ""
 "Each case file is collected as a test file of its own. Every case in it "
 "becomes one runtime test and one static test per configured checker, named "
 "after the claim it makes rather than after where it sits in the file:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1338
+#: ../../pyvista/CONTRIBUTING.rst:1345
 msgid ""
 "The runtime half compiles the file's setup, runs it in a namespace of its "
 "own and then executes that one case against it, so a case cannot reach "
@@ -1752,7 +1760,7 @@ msgid ""
 "``list[DataSet]``, not only the first element."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1344
+#: ../../pyvista/CONTRIBUTING.rst:1351
 msgid ""
 "The static half reads a single Mypy run, made once per session in a separate"
 " process, and reports the diagnostics landing on that case's lines. Mypy "
@@ -1761,18 +1769,18 @@ msgid ""
 "import."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1350
+#: ../../pyvista/CONTRIBUTING.rst:1357
 msgid "Skipping a Case"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1351
+#: ../../pyvista/CONTRIBUTING.rst:1358
 msgid ""
 "A case that cannot run everywhere, because it crashes a platform or needs a "
 "dependency that is not always present, is named in a ``SKIP_RUNTIME`` "
 "mapping in its own file:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1361
+#: ../../pyvista/CONTRIBUTING.rst:1368
 msgid ""
 "Only the runtime half is skipped; Mypy still checks the case. The mapping is"
 " read after the file's setup has run, so making an entry conditional is "
@@ -1781,11 +1789,11 @@ msgid ""
 "for."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1367
+#: ../../pyvista/CONTRIBUTING.rst:1374
 msgid "The Framework"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1368
+#: ../../pyvista/CONTRIBUTING.rst:1375
 msgid ""
 "The machinery lives in `type-assert <https://github.com/user27182/type-"
 "assert>`_, a standalone package that knows nothing about PyVista. It "
@@ -1793,7 +1801,7 @@ msgid ""
 "``pyproject.toml``:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1376
+#: ../../pyvista/CONTRIBUTING.rst:1383
 msgid ""
 "That setting sits in the shared ``[tool.pytest.ini_options]``, and unknown "
 "options are errors, so the package belongs in every dependency group whose "
@@ -1801,64 +1809,64 @@ msgid ""
 "run the typing tests."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1381
+#: ../../pyvista/CONTRIBUTING.rst:1388
 msgid ""
 "The checkers it drives are selectable with ``type_assert_checkers``, which "
 "defaults to Mypy and accepts more than one. Report anything wrong with the "
 "framework itself against that repository rather than this one."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1386
+#: ../../pyvista/CONTRIBUTING.rst:1393
 msgid "Documenting Type Aliases"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1387
+#: ../../pyvista/CONTRIBUTING.rst:1394
 msgid ""
 "The documentation expands a type alias into its full value wherever it "
 "appears in a signature. To show and link an alias by name instead, which "
 "suits long unions:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1390
+#: ../../pyvista/CONTRIBUTING.rst:1397
 msgid ""
 "Export it from ``pyvista/typing/__init__.py`` and add it to that module's "
 "``__all__``."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1391
+#: ../../pyvista/CONTRIBUTING.rst:1398
 msgid "Add its name to ``_DOCUMENTED_TYPES`` in ``doc/source/conf.py``."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1392
+#: ../../pyvista/CONTRIBUTING.rst:1399
 msgid "Document it in ``doc/source/api/core/typing.rst``."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1394
+#: ../../pyvista/CONTRIBUTING.rst:1401
 msgid ""
 "Docstrings can then refer to the alias by its bare name, for example "
 "``center : VectorLike[float]``, and the documentation build reports a broken"
 " link to it."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1398
+#: ../../pyvista/CONTRIBUTING.rst:1405
 msgid ""
 "A name that appears in a signature but has no documentation page, such as a "
 "private ``TypeVar``, fails the documentation build. Add it to "
 "``_UNDOCUMENTED_TYPES`` in ``doc/source/conf.py``, keeping the list sorted."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1402
+#: ../../pyvista/CONTRIBUTING.rst:1409
 msgid ""
 "If the name belongs to another package whose documentation Sphinx links to, "
 "such as ``Path`` from ``pathlib``, map it to its full name in "
 "``_REFERENCE_NAMES`` instead, so it links rather than being ignored."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1407
+#: ../../pyvista/CONTRIBUTING.rst:1414
 msgid "Style Checking"
 msgstr "スタイルチェック"
 
-#: ../../pyvista/CONTRIBUTING.rst:1408
+#: ../../pyvista/CONTRIBUTING.rst:1415
 msgid ""
 "PyVista follows PEP8 standard as outlined in the `Coding Style section "
 "<#coding-style>`_ and implements style checking using `pre-commit`_."
@@ -1866,15 +1874,15 @@ msgstr ""
 "PyVistaは， `コーディングスタイルのセクション <#coding-style>`_ で説明されているようにPEP8標準に従っており， `pre-"
 "commit`_ を使ってスタイルチェックを実装しています．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1411
+#: ../../pyvista/CONTRIBUTING.rst:1418
 msgid "To ensure your code meets minimum code styling standards, run::"
 msgstr "コードが最小限のコードスタイリング基準に適合していることを確認するために，以下を実行してください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1416
+#: ../../pyvista/CONTRIBUTING.rst:1423
 msgid "Alternatively, the top-level ``Makefile`` wraps this invocation::"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1420
+#: ../../pyvista/CONTRIBUTING.rst:1427
 msgid ""
 "If you have issues related to ``setuptools`` when installing ``pre-commit``,"
 " see `pre-commit Issue #2178 comment <https://github.com/pre-commit/pre-"
@@ -1884,11 +1892,11 @@ msgstr ""
 "Issue #2178 comment <https://github.com/pre-commit/pre-"
 "commit/issues/2178#issuecomment-1002163763>`_ で解決できる可能性がありますので参照してください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1424
+#: ../../pyvista/CONTRIBUTING.rst:1431
 msgid "You can also install this as a pre-commit hook by running::"
 msgstr "また，pre-commit hookとして次のように実行することでインストールすることもできます．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1428
+#: ../../pyvista/CONTRIBUTING.rst:1435
 msgid ""
 "This way, it's not possible for you to push code that fails the style "
 "checks. For example, each commit automatically checks that you meet the "
@@ -1896,7 +1904,7 @@ msgid ""
 msgstr ""
 "こうすれば，スタイルチェックに失敗したコードをプッシュすることは不可能になります．例えば，各コミットでスタイル要件を満たしているかどうかが自動的にチェックされます::"
 
-#: ../../pyvista/CONTRIBUTING.rst:1437
+#: ../../pyvista/CONTRIBUTING.rst:1444
 msgid ""
 "The actual installation of the environment happens before the first commit "
 "following ``pre-commit install``. This will take a bit longer, but "
@@ -1905,7 +1913,7 @@ msgstr ""
 "実際の環境のインストールは， ``pre-commit install`` "
 "に続く最初のコミットの前に行われます．これは少し時間がかかりますが，それ以降のコミットでは実際のスタイルチェックが行われるだけです．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1441
+#: ../../pyvista/CONTRIBUTING.rst:1448
 msgid ""
 "Even if you are not in a situation where you are not performing or able to "
 "perform the above tasks, you can comment ``pre-commit.ci autofix`` on a pull"
@@ -1914,11 +1922,11 @@ msgstr ""
 "上記の作業を実施していない，または実施できる状況であっても，プルリクエストに ``pre-commit.ci autofix`` "
 "とコメントすることで，手動で自動修正をトリガーすることができます．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1446
+#: ../../pyvista/CONTRIBUTING.rst:1453
 msgid "Notes Regarding Image Regression Testing"
 msgstr "イメージ回帰テストに関する注意事項"
 
-#: ../../pyvista/CONTRIBUTING.rst:1448
+#: ../../pyvista/CONTRIBUTING.rst:1455
 msgid ""
 "Since PyVista is primarily a plotting module, it’s imperative we actually "
 "check the images that we generate in some sort of regression testing. In "
@@ -1927,24 +1935,24 @@ msgstr ""
 "PyVista "
 "は基本的に描画モジュールなので，何らかの回帰テストで生成した画像を実際にチェックする必要があります．実際には，これはかなりの作業になります．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1452
+#: ../../pyvista/CONTRIBUTING.rst:1459
 msgid ""
 "OpenGL software vs. hardware rending causes slightly different images to be "
 "rendered."
 msgstr "OpenGLソフトウェアとハードウェアレンダリングでは，レンダリングされるイメージがわずかに異なります．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1454
+#: ../../pyvista/CONTRIBUTING.rst:1461
 msgid ""
 "We want our CI (which uses a virtual frame buffer) to match our desktop "
 "images (uses hardware acceleration)."
 msgstr ""
 "CI (仮想フレームバッファを使用します)をデスクトップイメージ(ハードウェアアクセラレーションを使用します)と一致させたいと考えています．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1456
+#: ../../pyvista/CONTRIBUTING.rst:1463
 msgid "Different OSes render different images."
 msgstr "OSによってレンダリングされるイメージは異なります．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1458
+#: ../../pyvista/CONTRIBUTING.rst:1465
 msgid ""
 "As each platform and environment renders different slightly images relative "
 "to Linux (which these images were built from), so running these tests across"
@@ -1954,7 +1962,7 @@ msgid ""
 msgstr ""
 "各プラットフォームと環境では，Linuxと比較してわずかに異なるイメージをレンダリングするため(これらの画像は)，すべてのOSでこれらのテストを実行するのは最適ではありません．プロットを実際に見ることなく，プロットによって何か根本的な変化があったかどうかを知る必要があります(dev.pyvista.comのドキュメントのように)．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1464
+#: ../../pyvista/CONTRIBUTING.rst:1471
 msgid ""
 "Based on these points, image regression testing only occurs on Linux CI, and"
 " multi-sampling is disabled as that seems to be one of the biggest "
@@ -1963,11 +1971,11 @@ msgstr ""
 "これらの点に基づいて，イメージ回帰テストはLinux "
 "CIでのみ行われ，マルチサンプリングは，ソフトウェアベースのレンダリングとハードウェアベースのレンダリングの最大の違いの1つと思われるため，無効になっています．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1468
+#: ../../pyvista/CONTRIBUTING.rst:1475
 msgid "Image cache is stored here as ``./tests/plotting/image_cache``."
 msgstr "画像キャッシュは ``./tests/plotting/image_cache`` としてここに保存されます．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1470
+#: ../../pyvista/CONTRIBUTING.rst:1477
 msgid ""
 "Image resolution is kept low at 400x400 as we don’t want to pollute git with"
 " large images. Small variations between versions and environments are to be "
@@ -1978,7 +1986,7 @@ msgstr ""
 "error < ``IMAGE_REGRESSION_ERROR`` "
 "は許容されます(警告としてログに記録されます．)が，この値を超えるとエラーが発生します．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1476
+#: ../../pyvista/CONTRIBUTING.rst:1483
 msgid ""
 "There are two mechanisms within ``pytest`` to control image regression "
 "testing, ``--reset_image_cache`` and ``--ignore_image_cache``. For example:"
@@ -1986,7 +1994,7 @@ msgstr ""
 "``pytest`` には，画像リグレッションテストを制御する2つのメカニズム， ``--reset_image_cache`` と "
 "``--ignore_image_cache`` があります．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1504
+#: ../../pyvista/CONTRIBUTING.rst:1511
 msgid ""
 "Running ``--reset_image_cache`` regenerates the baseline of every test the "
 "run collected, including tests that were failing for reasons unrelated to "
@@ -1996,13 +2004,13 @@ msgid ""
 "iterate; regression testing still runs in our CI."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1511
+#: ../../pyvista/CONTRIBUTING.rst:1518
 msgid ""
 "Two scoped flags cover day-to-day work. Give both of them a test node id so "
 "they cannot touch a baseline you did not mean to change:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1522
+#: ../../pyvista/CONTRIBUTING.rst:1529
 msgid ""
 "Arguments passed through ``ARGS`` replace the environment's whole-suite "
 "defaults rather than adding to them, so the node id above is the entire run "
@@ -2011,7 +2019,7 @@ msgid ""
 "same arguments works too."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1527
+#: ../../pyvista/CONTRIBUTING.rst:1534
 msgid ""
 "Look at every image before committing it. ``failed_image_dir`` and "
 "``generated_image_dir`` are already configured in ``pyproject.toml``, so a "
@@ -2020,7 +2028,7 @@ msgid ""
 "``from_test/``. For a run with many failures, build the HTML report:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1537
+#: ../../pyvista/CONTRIBUTING.rst:1544
 msgid ""
 "Since the baselines are the Linux CI renders, the most reliable way to "
 "accept a change is to download the ``failed_test_images-*`` artifact from "
@@ -2028,7 +2036,7 @@ msgid ""
 " re-rendering on your own hardware."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1542
+#: ../../pyvista/CONTRIBUTING.rst:1549
 msgid ""
 "Any test that requests the ``verify_image_cache`` fixture and calls "
 "``Plotter.show`` (or ``mesh.plot``) caches and compares an image. The "
@@ -2038,7 +2046,7 @@ msgid ""
 "fixture can be utilized:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1560
+#: ../../pyvista/CONTRIBUTING.rst:1567
 msgid ""
 "This ensures that immediately before the plotter is closed, the current "
 "render window will be verified against the image in CI. If no image exists, "
@@ -2046,7 +2054,7 @@ msgid ""
 msgstr ""
 "これにより，プロッタを閉じる直前に，現在のレンダリングウィンドウがCI内のイメージに対して検証されます．イメージが存在しない場合は，必ず次を使用して結果のイメージを追加してください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1568
+#: ../../pyvista/CONTRIBUTING.rst:1575
 msgid ""
 "During unit testing, if you get image regression failures and would like to "
 "compare the images generated locally to the regression test suite, allow "
@@ -2057,7 +2065,7 @@ msgstr ""
 "pyvista`_ が ``--generated_image_dir`` "
 "フラグを使って新しい生成画像をすべてローカルディレクトリに書き込めるようにします．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1575
+#: ../../pyvista/CONTRIBUTING.rst:1582
 msgid ""
 "For example, the following writes all images generated by ``pytest`` to "
 "``debug_images/`` for any tests in ``tests/plotting`` whose function name "
@@ -2066,21 +2074,21 @@ msgstr ""
 "例えば，以下は ``tests/plotting`` にある，関数名に ``volume`` が含まれるテストについて， ``pytest`` "
 "が生成したすべての画像を ``debug_images/`` に書き込むものです．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1603
+#: ../../pyvista/CONTRIBUTING.rst:1610
 msgid "See `pytest-pyvista`_ for more details."
 msgstr "詳しくは `pytest-pyvista`_ を参照してください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1607
+#: ../../pyvista/CONTRIBUTING.rst:1614
 msgid ""
 "Additional regression testing is also performed on the documentation images."
 " See `Documentation Image Regression Testing`_."
 msgstr "追加の回帰テストもドキュメント画像に対して行われます。 詳しくは `ドキュメント画像回帰テスト`_ を参照してください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1611
+#: ../../pyvista/CONTRIBUTING.rst:1618
 msgid "Building the Documentation"
 msgstr "ドキュメントの作成"
 
-#: ../../pyvista/CONTRIBUTING.rst:1612
+#: ../../pyvista/CONTRIBUTING.rst:1619
 msgid ""
 "Documentation can be build either directly (that is, using Python commands) "
 "or with `tox <https://tox.wiki/en/stable/>`_ such that:"
@@ -2098,7 +2106,7 @@ msgstr "Mac OS / Linux"
 msgid "Windows"
 msgstr "Windows"
 
-#: ../../pyvista/CONTRIBUTING.rst:1648
+#: ../../pyvista/CONTRIBUTING.rst:1655
 msgid ""
 "By default, the ``html`` builder of sphinx is specified when running the "
 "``docs-build`` environment. You can customize it as a separate positional "
@@ -2107,13 +2115,13 @@ msgstr ""
 "デフォルトでは、 ``docs-build`` 環境を実行する際、sphinxの ``html`` "
 "ビルダーが指定されます。別個の位置引数としてカスタマイズ可能です。具体的には以下の通りです:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1664
+#: ../../pyvista/CONTRIBUTING.rst:1671
 msgid ""
 "The generated documentation can be found in the ``doc/_build/html`` "
 "directory."
 msgstr "生成されたドキュメントは ``doc/_build/html`` ディレクトリにあります．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1667
+#: ../../pyvista/CONTRIBUTING.rst:1674
 msgid ""
 "The first time you build the documentation locally will take a while as all "
 "the examples need to be built. After the first build, the documentation "
@@ -2121,52 +2129,52 @@ msgid ""
 msgstr ""
 "最初にローカルでドキュメントをビルドするときは，すべてのサンプルをビルドする必要があるため，しばらく時間がかかるでしょう．最初のビルドの後は，ドキュメントの作成にかかる時間はほんのわずかなものになるはずです．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1671
+#: ../../pyvista/CONTRIBUTING.rst:1678
 msgid ""
 "To test this locally you need to run a http server in the html directory "
 "with:"
 msgstr "これをローカルでテストするには、httpサーバーをのhtmlディレクトリで実行する必要があります:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1678
+#: ../../pyvista/CONTRIBUTING.rst:1685
 msgid "Clearing the Local Build"
 msgstr "ローカルビルドのクリア"
 
-#: ../../pyvista/CONTRIBUTING.rst:1680
+#: ../../pyvista/CONTRIBUTING.rst:1687
 msgid "If you need to clear the locally built documentation, run:"
 msgstr "ローカルにビルドしたドキュメントをクリアする必要がある場合は，実行してください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1686
+#: ../../pyvista/CONTRIBUTING.rst:1693
 msgid ""
 "This will clear out everything, including the examples gallery. If you only "
 "want to clear everything except the gallery examples, run:"
 msgstr "これは，ギャラリーの例を含むすべてをクリアします．もしギャラリーのサンプル以外をクリアしたいだけなら，実行します．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1693
+#: ../../pyvista/CONTRIBUTING.rst:1700
 msgid ""
 "This will clear out the cache without forcing you to rebuild all the "
 "examples."
 msgstr "これにより，すべてのサンプルを強制的に再構築することなく，キャッシュをクリアすることができます．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1697
+#: ../../pyvista/CONTRIBUTING.rst:1704
 msgid "Parallel Documentation Build"
 msgstr "ドキュメントの並列ビルド"
 
-#: ../../pyvista/CONTRIBUTING.rst:1698
+#: ../../pyvista/CONTRIBUTING.rst:1705
 msgid ""
 "You can improve your documentation build time on Linux and Mac OS with:"
 msgstr "以下でLinuxやMac OSでのドキュメントのビルド時間を改善することができます．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1704
+#: ../../pyvista/CONTRIBUTING.rst:1711
 msgid ""
 "This effectively invokes ``SPHINXOPTS=-j`` and can be especially useful for "
 "multi-core computers."
 msgstr "これは効果的に ``SPHINXOPTS=-j`` を呼び出し，特にマルチコアコンピュータで有用です．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1708
+#: ../../pyvista/CONTRIBUTING.rst:1715
 msgid "Documentation Image Regression Testing"
 msgstr "ドキュメント画像回帰テスト"
 
-#: ../../pyvista/CONTRIBUTING.rst:1710
+#: ../../pyvista/CONTRIBUTING.rst:1717
 msgid ""
 "Image regression testing is performed on all published documentation images."
 " When the documentation is built, all generated images are automatically "
@@ -2174,45 +2182,45 @@ msgid ""
 msgstr ""
 "画像のリグレッションテストは、公開されているすべてのドキュメント画像に対して実施されます。文書が作成されると、生成された画像はすべて自動的に以下に保存されます"
 
-#: ../../pyvista/CONTRIBUTING.rst:1714
+#: ../../pyvista/CONTRIBUTING.rst:1721
 msgid "Build Image Directory: ``./doc/_build/html/_images``"
 msgstr "ビルド画像ディレクトリ: ``./doc/_build/html/_images``"
 
-#: ../../pyvista/CONTRIBUTING.rst:1716
+#: ../../pyvista/CONTRIBUTING.rst:1723
 msgid ""
 "The regression testing compares these generated images to those stored in"
 msgstr "回帰テストでは、生成された画像と以下に保存されている画像を比較します"
 
-#: ../../pyvista/CONTRIBUTING.rst:1718
+#: ../../pyvista/CONTRIBUTING.rst:1725
 msgid "Doc Image Cache: ``./tests/doc/doc_image_cache``"
 msgstr "ドキュメント画像キャッシュ: ``./tests/doc/doc_image_cache``"
 
-#: ../../pyvista/CONTRIBUTING.rst:1720
+#: ../../pyvista/CONTRIBUTING.rst:1727
 msgid ""
 "To test all the images, run tests using either ``pytest`` or ``tox`` such "
 "that:"
 msgstr "すべての画像をテストするには、 ``pytest`` または ``tox`` を使用して、次のようにテストを実行してください:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1746
+#: ../../pyvista/CONTRIBUTING.rst:1753
 msgid ""
 "Note that above commands use the ``doc-mode`` feature implemented in "
 "`pytest-pyvista`_. When executed, the test will first pre-process the build "
 "images. The images are:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1749
+#: ../../pyvista/CONTRIBUTING.rst:1756
 msgid "Collected from the ``Build Image Directory``."
 msgstr "``Build Image Directory`` から収集されます。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1751
+#: ../../pyvista/CONTRIBUTING.rst:1758
 msgid "Resized to a maximum of 400x400 pixels."
 msgstr "最大400x400ピクセルにリサイズ。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1753
+#: ../../pyvista/CONTRIBUTING.rst:1760
 msgid "Saved to a flat directory as JPEG images in ``./_doc_debug_images``."
 msgstr "``./_doc_debug_images`` にJPEG画像としてフラットディレクトリに保存されます。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1755
+#: ../../pyvista/CONTRIBUTING.rst:1762
 msgid ""
 "Next, the pre-processed images in ``./_doc_debug_images`` are compared to "
 "the cached images in the ``Doc Image Cache`` using "
@@ -2221,54 +2229,54 @@ msgstr ""
 "次に、 ``./_doc_debug_images`` にある前処理済みの画像と ``Doc Image Cache`` にあるキャッシュ画像を "
 ":func:`pyvista.compare_images` を使って比較します。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1758
+#: ../../pyvista/CONTRIBUTING.rst:1765
 msgid ""
 "The tests can fail in three ways. To make it easy to review images for "
 "failed tests, copies of the images are made as follows:"
 msgstr "テストは3つの方法で失敗する可能性があります。失敗したテストの画像を簡単に見直せるように、画像のコピーは以下のように作成されます;"
 
-#: ../../pyvista/CONTRIBUTING.rst:1761
+#: ../../pyvista/CONTRIBUTING.rst:1768
 msgid "If the comparison between the two images fails:"
 msgstr "2つの画像の比較に失敗した場合:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1763
+#: ../../pyvista/CONTRIBUTING.rst:1770
 msgid ""
 "The cache image is copied to "
 "``./_doc_debug_images_failed/errors/from_cache``"
 msgstr "キャッシュ画像は ``./_doc_debug_images_failed/errors/from_cache`` にコピーされます。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1764
+#: ../../pyvista/CONTRIBUTING.rst:1771
 msgid ""
 "The build image is copied to ``./_doc_debug_images_failed/errors/from_test``"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1766
+#: ../../pyvista/CONTRIBUTING.rst:1773
 msgid "If an image is in the cache but missing from the build:"
 msgstr "画像がキャッシュにあるが、ビルドにない場合:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1768
+#: ../../pyvista/CONTRIBUTING.rst:1775
 msgid ""
 "The cache image is copied to  "
 "``./_doc_debug_images_failed/errors/from_cache``"
 msgstr "キャッシュ画像は ``./_doc_debug_images_failed/errors/from_cache`` にコピーされます。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1770
+#: ../../pyvista/CONTRIBUTING.rst:1777
 msgid "If an image is in the build but missing from the cache:"
 msgstr "画像はビルド内にあるが、キャッシュにない場合:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1772
+#: ../../pyvista/CONTRIBUTING.rst:1779
 msgid ""
 "The build image is copied to  "
 "``./_doc_debug_images_failed/errors/from_test``"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1774
+#: ../../pyvista/CONTRIBUTING.rst:1781
 msgid ""
 "If a warning is generated instead of an error, images are saved to the "
 "``warnings`` sub-directory instead of ``errors``."
 msgstr "エラーの代わりに警告が発生した場合、画像は ``errors`` の代わりに ``warnings`` サブディレクトリに保存されます。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1777
+#: ../../pyvista/CONTRIBUTING.rst:1784
 msgid ""
 "To resolve failed tests, any images in ``from_test`` or ``from_cache`` may "
 "be copied to or removed from the ``Doc Image Cache``. For example, if adding"
@@ -2278,7 +2286,7 @@ msgid ""
 "``Doc Image Cache``."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1784
+#: ../../pyvista/CONTRIBUTING.rst:1791
 msgid ""
 "If a test is flaky, for example the build sometimes generates different "
 "images for the same plot, the multiple versions of the image may be saved to"
@@ -2293,7 +2301,7 @@ msgid ""
 "``warnings``."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1798
+#: ../../pyvista/CONTRIBUTING.rst:1805
 msgid ""
 "It is not necessary to build the documentation images locally in order to "
 "add to or update the doc image cache. The documentation is automatically "
@@ -2305,7 +2313,7 @@ msgstr ""
 "テストの一環として自動的にビルドされ、(1) 前処理済みのビルドイメージと (2) 失敗したテストケースに対して成果物が生成されます。 "
 "これらの成果物は、GitHubからダウンロードして確認することができる。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1804
+#: ../../pyvista/CONTRIBUTING.rst:1811
 msgid ""
 "The debug images saved with the artifact can also be used to \"simulate\" "
 "building the documentation images locally. If the images are copied to the "
@@ -2316,7 +2324,7 @@ msgstr ""
 "``Build Image Directory`` "
 "にコピーすれば、あたかもドキュメントがすでにビルドされているかのように、ローカルでテストを実行してデバッグすることができます。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1811
+#: ../../pyvista/CONTRIBUTING.rst:1818
 msgid ""
 "These tests are intended to provide *additional* test coverage to ensure the"
 " plots generated by ``pyvista`` are correct, and should not be used as the "
@@ -2329,11 +2337,11 @@ msgstr ""
 "`Docstring Testing`_ と `Notes Regarding Image Regression Testing`_ "
 "を参照してください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1818
+#: ../../pyvista/CONTRIBUTING.rst:1825
 msgid "Interactive Plot Testing"
 msgstr "インタラクティブプロットテスト"
 
-#: ../../pyvista/CONTRIBUTING.rst:1820
+#: ../../pyvista/CONTRIBUTING.rst:1827
 msgid ""
 "PyVista's documentation uses a custom ``pyvista-plot`` directive to generate"
 " static images as well as interactive plot files. The interactive files have"
@@ -2344,7 +2352,7 @@ msgstr ""
 "を使って、静的な画像と対話的なプロットファイルを生成しています。 インタラクティブなファイルは ``.vtksz`` "
 "という拡張子を持ち、高解像度のデータセットをプロットすると比較的大きくなります。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1825
+#: ../../pyvista/CONTRIBUTING.rst:1832
 msgid ""
 "To ensure that the interactive plots do not unnecessarily inflate the size "
 "of the documentation build, a limit is placed on the size of ``.vtksz`` "
@@ -2353,26 +2361,26 @@ msgstr ""
 "インタラクティブなプロットが不必要にドキュメントビルドのサイズを大きくしないように、 ``.vtksz`` ファイルのサイズに制限が設けられています。 "
 "インタラクティブなプロットがこの制限を超えないことをテストするには、以下を実行してください:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1854
+#: ../../pyvista/CONTRIBUTING.rst:1861
 msgid ""
 "Note that above commands use the ``doc-mode`` feature implemented in "
 "`pytest-pyvista`_ with the limit being specified by ``max_vtksz_file_size`` "
 "in the ``pyproject.toml`` file."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1857
+#: ../../pyvista/CONTRIBUTING.rst:1864
 msgid ""
 "If any of these tests fail, the examples which generated the plot should be "
 "modified, e.g.:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1860
+#: ../../pyvista/CONTRIBUTING.rst:1867
 msgid ""
 "Simplify any datasets used, for example crop, clip, down-sample, decimate, "
 "or otherwise reduce the complexity of the plot."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1863
+#: ../../pyvista/CONTRIBUTING.rst:1870
 msgid ""
 "Force the plot to be static only. In docstrings, use the plot directive with"
 " the ``force_static`` option, e.g.:"
@@ -2380,11 +2388,11 @@ msgstr ""
 "プロットを強制的に静的なものにします。 docstrings では、plot ディレクティブに ``force_static`` "
 "オプションを指定します、例えば:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1877
+#: ../../pyvista/CONTRIBUTING.rst:1884
 msgid "In sphinx gallery examples use:"
 msgstr "sphinx galleryの使用例:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1885
+#: ../../pyvista/CONTRIBUTING.rst:1892
 msgid ""
 "to disable all plots in the example or use ``PYVISTA_GALLERY_FORCE_STATIC`` "
 "before the call to ``plot()`` or ``show()`` to force static for a single "
@@ -2394,13 +2402,13 @@ msgstr ""
 "を使用すると、1つのプロットに対して静的描画を強制することができます。 詳細は :ref:`add_example_example` "
 "を参照してください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1891
+#: ../../pyvista/CONTRIBUTING.rst:1898
 msgid ""
 "Reducing the complexity of the plot is preferred as this will also also "
 "likely reduce the processing times."
 msgstr "プロットの複雑さを減らすことは、処理時間の短縮にもつながるので好ましいです。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1896
+#: ../../pyvista/CONTRIBUTING.rst:1903
 msgid ""
 "See `Documentation Image Regression Testing`_. for testing performed on the "
 "static images generated by the plot directive."
@@ -2408,15 +2416,15 @@ msgstr ""
 "plot指示文によって生成された静的画像に対して行われたテストについては、 `Documentation Image Regression "
 "Testing`_ を参照してください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1900
+#: ../../pyvista/CONTRIBUTING.rst:1907
 msgid "Contributing to the Documentation"
 msgstr "ドキュメンテーションへの貢献"
 
-#: ../../pyvista/CONTRIBUTING.rst:1901
+#: ../../pyvista/CONTRIBUTING.rst:1908
 msgid "Documentation for PyVista is generated from three sources:"
 msgstr "PyVistaのドキュメントは，3つのソースから作成されています:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1903
+#: ../../pyvista/CONTRIBUTING.rst:1910
 msgid ""
 "Docstrings from the classes, functions, and modules of ``pyvista`` using "
 "`sphinx.ext.autodoc <https://www.sphinx-"
@@ -2425,15 +2433,15 @@ msgstr ""
 "``pyvista`` のクラス，関数，モジュールから， `sphinx.ext.autodoc <https://www.sphinx-"
 "doc.org/en/master/usage/extensions/autodoc.html>`_ を使用して，Docstringを取得します．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1906
+#: ../../pyvista/CONTRIBUTING.rst:1913
 msgid "Restructured test from ``doc/``"
 msgstr "``doc/`` からテストを再構築"
 
-#: ../../pyvista/CONTRIBUTING.rst:1907
+#: ../../pyvista/CONTRIBUTING.rst:1914
 msgid "Gallery examples from ``examples/``"
 msgstr "``examples/`` からのギャラリー例"
 
-#: ../../pyvista/CONTRIBUTING.rst:1909
+#: ../../pyvista/CONTRIBUTING.rst:1916
 msgid ""
 "General usage and API descriptions should be placed within ``doc/api`` and "
 "the docstrings. Full gallery examples should be placed in ``examples``."
@@ -2441,11 +2449,11 @@ msgstr ""
 "一般的な使い方やAPIの説明は ``doc/api`` と docstrings に記述してください． 完全なギャラリーのサンプルは "
 "``examples`` に置いてください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1914
+#: ../../pyvista/CONTRIBUTING.rst:1921
 msgid "Generating Random Data"
 msgstr "ランダムデータの生成"
 
-#: ../../pyvista/CONTRIBUTING.rst:1915
+#: ../../pyvista/CONTRIBUTING.rst:1922
 msgid ""
 "All documentation should be reproducible. In particular, any documentation "
 "or examples which use random data should be properly seeded so that the same"
@@ -2454,7 +2462,7 @@ msgid ""
 msgstr ""
 "すべての文書は再現可能でなければなりません。特に、ランダムデータを使用する文書や例は、毎回同じランダムデータが生成されるように適切にシードされるべきです。これにより、ユーザーはドキュメントのコードをコピーして、同じ結果とプロットをローカルに生成することができます。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1920
+#: ../../pyvista/CONTRIBUTING.rst:1927
 msgid ""
 "When using NumPy's random number generator (RNG) you should create an RNG at"
 " the beginning of your script and use this RNG in the rest of the script. Be"
@@ -2462,7 +2470,7 @@ msgid ""
 msgstr ""
 "NumPyの乱数生成器（RNG）を使用する場合は、スクリプトの最初にRNGを作成し、スクリプトの残りの部分でこのRNGを使用する必要があります。必ずシード値を含めてください。例えば、こうです："
 
-#: ../../pyvista/CONTRIBUTING.rst:1931
+#: ../../pyvista/CONTRIBUTING.rst:1938
 msgid ""
 "See Scientific Python's `Best Practices for Using NumPy's Random Number "
 "Generators <https://blog.scientific-python.org/numpy/numpy-rng/>`_ for "
@@ -2471,11 +2479,11 @@ msgstr ""
 "詳細はScientific Pythonの `NumPyの乱数生成器を使用するためのベストプラクティス "
 "<https://blog.scientific-python.org/numpy/numpy-rng/>`_ を参照してください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1935
+#: ../../pyvista/CONTRIBUTING.rst:1942
 msgid "Adding a New Example"
 msgstr "新しい例の追加"
 
-#: ../../pyvista/CONTRIBUTING.rst:1936
+#: ../../pyvista/CONTRIBUTING.rst:1943
 msgid ""
 "PyVista's examples come in two formats: basic code snippets demonstrating "
 "the functionality of an individual method or a full gallery example "
@@ -2490,7 +2498,7 @@ msgstr ""
 "ディレクトリやドキュメント文字列に含まれています．一方，完全なギャラリーサンプルは，ダウンロード可能なスクリプトとして実行するために，このリポジトリのルートにある"
 " ``examples`` ディレクトリに含まれています．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1943
+#: ../../pyvista/CONTRIBUTING.rst:1950
 msgid ""
 "To add a fully fledged, standalone example, add your example to the "
 "``examples`` directory in the root directory of the `PyVista Repository "
@@ -2509,15 +2517,15 @@ msgstr ""
 "`Sphinx-Gallery <https://sphinx-gallery.github.io/stable/index.html>`_ "
 "が定めるコーディングガイドラインに従ってください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1952
+#: ../../pyvista/CONTRIBUTING.rst:1959
 msgid "For more details see :ref:`add_example_example`."
 msgstr "詳しくは :ref:`add_example_example` を参照してください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:1956
+#: ../../pyvista/CONTRIBUTING.rst:1963
 msgid "Adding a New Dataset"
 msgstr "新しいデータセットの追加"
 
-#: ../../pyvista/CONTRIBUTING.rst:1957
+#: ../../pyvista/CONTRIBUTING.rst:1964
 msgid ""
 "If you have a dataset that you want to feature or want to include as part of"
 " a full gallery example, add it to `pyvista/data "
@@ -2526,7 +2534,7 @@ msgid ""
 "``pyvista/examples/downloads.py``. This might be as easy as:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:1973
+#: ../../pyvista/CONTRIBUTING.rst:1980
 msgid ""
 "Note that a separate dataset loading object, ``_dataset_my_new_mesh``, "
 "should first be defined outside of the function (with module scope), and the"
@@ -2539,11 +2547,11 @@ msgstr ""
 "関数はこのオブジェクトを使用してデータセットのダウンロードとロードを行う必要があります。データセットローダー変数は ``_dataset_`` "
 "で始まる必要がある。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1979
+#: ../../pyvista/CONTRIBUTING.rst:1986
 msgid "This will enable:"
 msgstr "これにより以下が有効になります:"
 
-#: ../../pyvista/CONTRIBUTING.rst:1986
+#: ../../pyvista/CONTRIBUTING.rst:1993
 msgid ""
 "For loading complex datasets with multiple files or special processing "
 "requirements, see the private ``pyvista/examples/_dataset_loader.py`` module"
@@ -2552,7 +2560,7 @@ msgstr ""
 "複数のファイルを持つ複雑なデータセットをロードする場合や、特別な処理を必要とする場合は、適切なデータセットローダーを作成するための詳細については、プライベートな"
 " ``pyvista/examples/_dataset_loader.py`` モジュールを参照してください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1990
+#: ../../pyvista/CONTRIBUTING.rst:1997
 msgid ""
 "Using a dataset loader in this way will enable metadata to be collected for "
 "the new dataset. A new dataset card titled ``My New Mesh Dataset`` will "
@@ -2561,27 +2569,27 @@ msgstr ""
 "このようにデータセットローダーを使うことで、新しいデータセットのメタデータを収集することができます。 ``My New Mesh Dataset`` "
 "というタイトルの新しいデータセットカードが自動的に生成され、 :ref:`dataset_gallery` に含まれます。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1994
+#: ../../pyvista/CONTRIBUTING.rst:2001
 msgid ""
 "In the docstring of the new ``download_my_new_mesh`` function, be sure to "
 "also include:"
 msgstr "新しい ``download_my_new_mesh`` 関数の docstring には、次のように記述してください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:1997
+#: ../../pyvista/CONTRIBUTING.rst:2004
 msgid "A sample plot of the dataset in the examples section"
 msgstr "examplesセクションにあるデータセットのプロット例 "
 
-#: ../../pyvista/CONTRIBUTING.rst:1999
+#: ../../pyvista/CONTRIBUTING.rst:2006
 msgid ""
 "A reference link to the dataset's new (auto-generated) gallery card in the "
 "see also section"
 msgstr "See alsoセクションにあるデータセットの新しい（自動生成された）ギャラリーカードへの参照リンク "
 
-#: ../../pyvista/CONTRIBUTING.rst:2002
+#: ../../pyvista/CONTRIBUTING.rst:2009
 msgid "For example:"
 msgstr "例えば:"
 
-#: ../../pyvista/CONTRIBUTING.rst:2024
+#: ../../pyvista/CONTRIBUTING.rst:2031
 msgid ""
 "The rst ``seealso`` directive must be used instead of the ``See Also`` "
 "heading due to limitations with how ``numpydoc`` parses explicit references."
@@ -2589,11 +2597,11 @@ msgstr ""
 "``numpydoc`` が明示的な参照を解析する方法に制限があるため、 ``See Also`` の代わりに ``seealso`` "
 "ディレクティブを使用する必要があります。"
 
-#: ../../pyvista/CONTRIBUTING.rst:2029
+#: ../../pyvista/CONTRIBUTING.rst:2036
 msgid "Creating a New Pull Request"
 msgstr "新規Pull Requestの作成"
 
-#: ../../pyvista/CONTRIBUTING.rst:2031
+#: ../../pyvista/CONTRIBUTING.rst:2038
 msgid ""
 "Once you have tested your branch locally, create a pull request on `pyvista "
 "GitHub <https://github.com/pyvista/pyvista>`_ while merging to main. This "
@@ -2602,7 +2610,7 @@ msgid ""
 "Etiquette`_ for what that run costs and how to keep it to one."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2038
+#: ../../pyvista/CONTRIBUTING.rst:2045
 msgid ""
 "To ensure someone else reviews your code, at least one other member of the "
 "pyvista contributors group must review and verify your code meets our "
@@ -2613,7 +2621,7 @@ msgid ""
 msgstr ""
 "他のユーザーがコードをレビューできるようにするには，pyvistaコントリビュータグループの他の少なくとも1人のメンバーが，コードがコミュニティの標準を満たしているかどうかをレビューして検証する必要があります．承認後，書き込み権限があればブランチをマージすることができます．書き込みパーミッションがない場合，レビュー担当者または書き込みパーミッションを持つ別のユーザーがブランチをマージし，PRブランチを削除します．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2045
+#: ../../pyvista/CONTRIBUTING.rst:2052
 msgid ""
 "Since it may be necessary to merge your branch with the current release "
 "branch (see below), please do not delete your branch if it is a ``fix/`` "
@@ -2621,11 +2629,11 @@ msgid ""
 msgstr ""
 "ブランチをカレントリリースブランチ(下記参照)とマージする必要があるかもしれませんので， ``fix/`` ブランチであれば削除しないでください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2050
+#: ../../pyvista/CONTRIBUTING.rst:2057
 msgid "Preview the Documentation"
 msgstr "ドキュメントをプレビューする"
 
-#: ../../pyvista/CONTRIBUTING.rst:2051
+#: ../../pyvista/CONTRIBUTING.rst:2058
 msgid ""
 "For pull requests of branches coming from the main pyvista repository, the "
 "documentation is automatically deployed using `Netlify GitHub actions "
@@ -2637,11 +2645,11 @@ msgid ""
 "Documentation`` CI job."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2059
+#: ../../pyvista/CONTRIBUTING.rst:2066
 msgid "Branching Model"
 msgstr "ブランチモデル"
 
-#: ../../pyvista/CONTRIBUTING.rst:2061
+#: ../../pyvista/CONTRIBUTING.rst:2068
 msgid ""
 "This project has a branching model that enables rapid development of "
 "features without sacrificing stability, and closely follows the `Trunk Based"
@@ -2650,11 +2658,11 @@ msgstr ""
 "このプロジェクトは，安定性を犠牲にすることなく機能の迅速な開発を可能にする分岐モデルを持っており， `Trunk Based Development "
 "<https://trunkbaseddevelopment.com/>`_  アプローチに厳密に従います．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2065
+#: ../../pyvista/CONTRIBUTING.rst:2072
 msgid "The main features of our branching model are:"
 msgstr "ブランチモデルの主な特徴は次のとおりです．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2067
+#: ../../pyvista/CONTRIBUTING.rst:2074
 msgid ""
 "The ``main`` branch is the main development branch. All features, patches, "
 "and other branches should be merged here. While all pull requests should "
@@ -2663,7 +2671,7 @@ msgid ""
 "caught through unit testing."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2072
+#: ../../pyvista/CONTRIBUTING.rst:2079
 msgid ""
 "There will be one or many ``release/`` branches based on minor releases (for"
 " example ``release/0.24``) which contain a stable version of the code base "
@@ -2682,7 +2690,7 @@ msgstr ""
 ")がタグ付けされます．これによりCIはPyPIにプッシュし，テストされていない機能を気にすることなく，過去のバージョンの ``pyvista`` "
 "のホットフィックスを迅速にプッシュすることができます．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2082
+#: ../../pyvista/CONTRIBUTING.rst:2089
 msgid ""
 "When a minor release candidate is ready, a new ``release`` branch will be "
 "created from ``main`` with the next incremented minor version (for example "
@@ -2699,11 +2707,11 @@ msgstr ""
 ")のタグが付けられ，必要に応じて変更が加えられた場合にはmainとマージされます． ``main`` "
 "で機能開発が継続され，ホットフィックスはこのリリースに統合されます．必要に応じてパッチを適用できるように，古いリリースブランチは削除しないでください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2093
+#: ../../pyvista/CONTRIBUTING.rst:2100
 msgid "Minor Release Steps"
 msgstr "マイナーリリース手順"
 
-#: ../../pyvista/CONTRIBUTING.rst:2095
+#: ../../pyvista/CONTRIBUTING.rst:2102
 msgid ""
 "Minor releases are feature and bug releases that improve the functionality "
 "and stability of ``pyvista``. Before a minor release is created the "
@@ -2712,7 +2720,7 @@ msgstr ""
 "マイナーリリースは， ``pyvista`` "
 "の機能と安定性を改善する機能およびバグリリースです．マイナーリリースが作成される前に，次のことが発生します．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2099
+#: ../../pyvista/CONTRIBUTING.rst:2106
 msgid ""
 "Create a new branch from the ``main`` branch with name "
 "``release/MAJOR.MINOR`` (for example ``release/0.25``)."
@@ -2720,7 +2728,7 @@ msgstr ""
 "``main`` ブランチから ``release/MAJOR.MINOR`` "
 "という名前の新しいブランチを作成します(例: ``release/0.25`` )．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2102
+#: ../../pyvista/CONTRIBUTING.rst:2109
 msgid ""
 "Update the development version numbers in ``pyvista/_version.py`` and commit"
 " it (for example ``0, 26, 'dev0'``). Push the branch to GitHub and create a "
@@ -2730,14 +2738,14 @@ msgstr ""
 "``pyvista/_version.py`` の開発バージョン番号を更新し，コミットします(例: ``0, 26, "
 "'dev0'``)．ブランチをGitHubにプッシュし，mainにマージする今回のリリースの新しいPRを作成します．リリースに注力している間は，mainへの開発はこの時点では制限されるべきです．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2108
+#: ../../pyvista/CONTRIBUTING.rst:2115
 msgid ""
 "Locally run all tests as outlined in the `Testing Section <#testing>`_ and "
 "ensure all are passing."
 msgstr ""
 "`テストのセクション <#testing>`_ で概説されているように，すべてのテストをローカルで実行し，すべてが合格していることを確認します．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2111
+#: ../../pyvista/CONTRIBUTING.rst:2118
 msgid ""
 "Locally test and build the documentation. Be sure to run ``make -C doc "
 "clean`` to ensure no results are cached. Run these commands from the "
@@ -2745,13 +2753,13 @@ msgid ""
 "Commands`_ so they match CI:"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2122
+#: ../../pyvista/CONTRIBUTING.rst:2129
 msgid ""
 "After building the documentation, open the local build and examine the "
 "examples gallery for any obvious issues."
 msgstr "ドキュメントをビルドしたら，ローカル・ビルドを開き，サンプル・ギャラリーで明らかな問題がないか調べてください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2125
+#: ../../pyvista/CONTRIBUTING.rst:2132
 msgid ""
 "It is now the responsibility of the ``pyvista`` community to functionally "
 "test the new release. It is best to locally install this branch and use it "
@@ -2761,7 +2769,7 @@ msgstr ""
 "新しいリリースを機能的にテストするのは ``pyvista`` "
 "コミュニティの責任です．このブランチをローカルにインストールして運用環境で使用することをお勧めします．検出されたバグについては，ホットフィックスをこのリリースブランチにプッシュする必要があります．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2130
+#: ../../pyvista/CONTRIBUTING.rst:2137
 msgid ""
 "When the branch is deemed as stable for public release, the PR will be "
 "merged to main. After update the version number in ``release/MAJOR.MINOR`` "
@@ -2773,13 +2781,13 @@ msgstr ""
 "ブランチのバージョン番号を更新した後， ``release/MAJOR.MINOR`` ブランチは ``vMAJOR.MINOR.0`` "
 "リリースというタグが付けられます．リリースブランチは削除されません．次のようにリリースにタグを付けます:"
 
-#: ../../pyvista/CONTRIBUTING.rst:2140
+#: ../../pyvista/CONTRIBUTING.rst:2147
 msgid ""
 "Please check again that the tag has been created correctly and push the "
 "branch and tag."
 msgstr "タグが正しく作成されたことを再度確認し，ブランチとタグをプッシュしてください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2147
+#: ../../pyvista/CONTRIBUTING.rst:2154
 msgid ""
 "Create a list of all changes for the release. It is often helpful to "
 "leverage `GitHub’s compare feature "
@@ -2792,7 +2800,7 @@ msgstr ""
 "<https://github.com/pyvista/pyvista/compare>`_ を活用して，最後のタグや ``main`` "
 "ブランチとの違いを確認することは，しばしば役に立ちます．特定の貢献者が新機能に感謝したい場合は，GitHubのユーザー名と適切な場所の記載で，新しい貢献者を必ず確認してください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2155
+#: ../../pyvista/CONTRIBUTING.rst:2162
 msgid ""
 "Place your release notes from previous step in the description for `the new "
 "release on GitHub <https://github.com/pyvista/pyvista/releases/new>`_."
@@ -2800,7 +2808,7 @@ msgstr ""
 "前の手順のリリースノートを `GitHubの新リリース "
 "<https://github.com/pyvista/pyvista/releases/new>`_ の説明に入れてください．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2159
+#: ../../pyvista/CONTRIBUTING.rst:2166
 msgid ""
 "Go grab a beer/coffee/water and wait for `@regro-cf-autotick-bot "
 "<https://github.com/conda-forge/conda-forge-bot>`_ to open a pull request on"
@@ -2808,21 +2816,21 @@ msgid ""
 "feedstock>`_. Merge that pull request."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2165
+#: ../../pyvista/CONTRIBUTING.rst:2172
 msgid "Announce the new release in the Discussions page and celebrate."
 msgstr "Discussions ページで新リリースを発表し，お祝いしましょう．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2169
+#: ../../pyvista/CONTRIBUTING.rst:2176
 msgid "Patch Release Steps"
 msgstr "パッチリリース手順"
 
-#: ../../pyvista/CONTRIBUTING.rst:2171
+#: ../../pyvista/CONTRIBUTING.rst:2178
 msgid ""
 "Patch releases are for critical and important bug fixes that can not or "
 "should not wait until a minor release. The steps for a patch release"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2174
+#: ../../pyvista/CONTRIBUTING.rst:2181
 msgid ""
 "Push the necessary bugfix(es) to the applicable release branch. This will "
 "generally be the latest release branch (for example ``release/0.25``)."
@@ -2830,7 +2838,7 @@ msgstr ""
 "必要な(複数の)バグフィックスを該当するリリースブランチにプッシュします．これは通常，最新のリリースブランチ(例 "
 "``release/0.25``)です．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2177
+#: ../../pyvista/CONTRIBUTING.rst:2184
 msgid ""
 "Update ``pyvista/_version.py`` with the next patch increment (for example "
 "``v0.25.1``), commit it, and open a PR that merge with the release branch. "
@@ -2841,7 +2849,7 @@ msgstr ""
 ")，コミットし，リリースブランチとマージするPRをオープンします．これにより， ``pyvista`` "
 "コミュニティはバグ修正リリースを検証し，承認する機会を得ます．追加のホットフィックスは，このPRの範囲外でなければなりません．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2183
+#: ../../pyvista/CONTRIBUTING.rst:2190
 msgid ""
 "When approved, merge with the release branch, but not ``main`` as there is "
 "no reason to increment the version of the ``main`` branch. Then create a tag"
@@ -2851,21 +2859,21 @@ msgstr ""
 "承認されたら，リリースブランチとマージしますが， ``main`` ブランチのバージョンを増やす理由がないため， ``main`` "
 "とはマージしません．次に，リリースブランチから適切なバージョン番号(正しい手順については上記を参照してください．)のタグを作成します．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2188
+#: ../../pyvista/CONTRIBUTING.rst:2195
 msgid ""
 "If deemed necessary, create a release notes page. Also, open the PR from "
 "conda and follow the directions in step 10 in the minor release section."
 msgstr "必要に応じて，リリースノートページを作成します．また，condaからPRを開き，マイナーリリースセクションの手順10の指示に従います．"
 
-#: ../../pyvista/CONTRIBUTING.rst:2193
+#: ../../pyvista/CONTRIBUTING.rst:2200
 msgid "Dependency Version Policy"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2196
+#: ../../pyvista/CONTRIBUTING.rst:2203
 msgid "Python and VTK Dependencies"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2198
+#: ../../pyvista/CONTRIBUTING.rst:2205
 msgid ""
 "We support all supported `Python versions`_ and `VTK versions`_ that support"
 " those Python versions. As much as we would prefer to follow `SPEC 0`_, we "
@@ -2874,11 +2882,11 @@ msgstr ""
 "私たちは、サポートされているすべての `Python バージョン`_ と、それらの Python バージョンをサポートしている `VTK バージョン`_"
 " をサポートしています。私たちは `SPEC 0`_ に従いたいのですが、VTKのインターフェイスライブラリとして、VTKのバージョンに従います。"
 
-#: ../../pyvista/CONTRIBUTING.rst:2210
+#: ../../pyvista/CONTRIBUTING.rst:2217
 msgid "Self-Hosted Runners"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2211
+#: ../../pyvista/CONTRIBUTING.rst:2218
 msgid ""
 "GitHub hosted runners are the preferred way of running PyVista's CI. However"
 " given the volume of development, the number of workflows, and the need to "
@@ -2887,15 +2895,15 @@ msgid ""
 msgstr ""
 "GitHubホスト型ランナーはPyVistaのCIを実行する推奨方法です。ただし、開発量、ワークフロー数、複数のオペレーティングシステムでのテスト必要性を考慮すると、GitHubの同時実行制限により、自己ホスト型ランナーの使用が必要となる場合があります。"
 
-#: ../../pyvista/CONTRIBUTING.rst:2216
+#: ../../pyvista/CONTRIBUTING.rst:2223
 msgid "Any PyVista self-hosted runner must:"
 msgstr "PyVistaのセルフホスト型ランナーは、以下の条件を満たす必要があります:"
 
-#: ../../pyvista/CONTRIBUTING.rst:2218
+#: ../../pyvista/CONTRIBUTING.rst:2225
 msgid "Be as compatible as possible with a GitHub hosted runner."
 msgstr "GitHubホスト型ランナーとの互換性を可能な限り高めてください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:2219
+#: ../../pyvista/CONTRIBUTING.rst:2226
 msgid ""
 "Use labels to denote the OS of a runner that are the same as GitHub's labels"
 " appended with ``self-hosted`` to ensure that there isn't overlap with "
@@ -2904,29 +2912,29 @@ msgid ""
 "use a label that overlaps with GitHub's labels."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2224
+#: ../../pyvista/CONTRIBUTING.rst:2231
 msgid ""
 "Be secure against intrusion and follow best cybersecurity practices (for "
 "example, no ``sudo`` permissions, dedicated and isolated VLAN)"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2226
+#: ../../pyvista/CONTRIBUTING.rst:2233
 msgid "Require a compatible CI/CD workflow."
 msgstr "互換性のあるCI/CDワークフローが必要です。"
 
-#: ../../pyvista/CONTRIBUTING.rst:2227
+#: ../../pyvista/CONTRIBUTING.rst:2234
 msgid "Provide runner documentation here."
 msgstr "ここにランナーのドキュメントを提供してください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:2228
+#: ../../pyvista/CONTRIBUTING.rst:2235
 msgid "Be on a host with a battery backup."
 msgstr "バッテリーバックアップ付きのホストに接続してください。"
 
-#: ../../pyvista/CONTRIBUTING.rst:2231
+#: ../../pyvista/CONTRIBUTING.rst:2238
 msgid "GitHub Runner Workflow Configuration"
 msgstr "GitHub Runner のワークフロー設定"
 
-#: ../../pyvista/CONTRIBUTING.rst:2233
+#: ../../pyvista/CONTRIBUTING.rst:2240
 msgid ""
 "When setting up the GitHub workflow and using a ``matrix``, ensure that the "
 "name of each job in the matrix is fixed rather than dependent on labels. "
@@ -2935,70 +2943,70 @@ msgid ""
 "status check label regardless of if it is self hosted."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2257
+#: ../../pyvista/CONTRIBUTING.rst:2264
 msgid ""
 "With this approach, a job can be configured to use GitHub's hosted runners "
 "simply by changing ``\"macos-15-self-hosted\"`` to ``\"macos-15\"``."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2262
+#: ../../pyvista/CONTRIBUTING.rst:2269
 msgid "Setting Up a Runner on Bare Metal"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2264
+#: ../../pyvista/CONTRIBUTING.rst:2271
 msgid ""
 "Visit PyVista's `Create self-hosted runner "
 "<https://github.com/organizations/pyvista/settings/actions/runners/new>`_."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2267
+#: ../../pyvista/CONTRIBUTING.rst:2274
 msgid ""
 "Follow the directions to download, run, and install. If the runner is "
 "intended to run public workflows, add the runner to the ``pyvista-self-"
 "hosted`` group."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2270
+#: ../../pyvista/CONTRIBUTING.rst:2277
 msgid ""
 "Follow your OSes instructions to enable a service for the runner (if "
 "applicable) to ensure the runner restarts should it be interrupted."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2274
+#: ../../pyvista/CONTRIBUTING.rst:2281
 msgid "PyVista Hosts and Runners"
 msgstr "PyVistaのホストとランナー"
 
-#: ../../pyvista/CONTRIBUTING.rst:2277
+#: ../../pyvista/CONTRIBUTING.rst:2284
 msgid "Apple Silicon - 2024 Mac mini M4"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2278
+#: ../../pyvista/CONTRIBUTING.rst:2285
 msgid "CPU: 10-core CPU ARM64 (Apple Silicon)"
 msgstr "CPU: 10-core CPU ARM64 (Apple Silicon)"
 
-#: ../../pyvista/CONTRIBUTING.rst:2279
+#: ../../pyvista/CONTRIBUTING.rst:2286
 msgid "GPU: 10-core GPU"
 msgstr "GPU: 10-core GPU"
 
-#: ../../pyvista/CONTRIBUTING.rst:2280
+#: ../../pyvista/CONTRIBUTING.rst:2287
 msgid "Storage: 256 GB SSD"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2281
+#: ../../pyvista/CONTRIBUTING.rst:2288
 msgid "Memory: 16 GB Unified Memory"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2282
+#: ../../pyvista/CONTRIBUTING.rst:2289
 msgid "OS: MacOS 15"
 msgstr "OS: MacOS 15"
 
-#: ../../pyvista/CONTRIBUTING.rst:2284
+#: ../../pyvista/CONTRIBUTING.rst:2291
 msgid ""
 "With the following runners - macos-arm-runner-0 - macos-arm-runner-1 - "
 "macos-arm-runner-2 - macos-arm-runner-3 - macos-arm-runner-4"
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2291
+#: ../../pyvista/CONTRIBUTING.rst:2298
 msgid ""
 "**Notes** Testing showed peak memory usage of ~2 GB per runner for the "
 "``testing-and-deployment.yml`` workflow. With 16GB of memory and ~4 GB used "
@@ -3006,11 +3014,11 @@ msgid ""
 "disable runners."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2299
+#: ../../pyvista/CONTRIBUTING.rst:2306
 msgid "Linux Runners"
 msgstr "Linux ランナー"
 
-#: ../../pyvista/CONTRIBUTING.rst:2300
+#: ../../pyvista/CONTRIBUTING.rst:2307
 msgid ""
 "PyVista uses a high availability Linux cluster running "
 "[k3s](https://k3s.io/) and deployed using "
@@ -3018,7 +3026,7 @@ msgid ""
 "runners](https://github.com/pyvista/arc-runners) for more details."
 msgstr ""
 
-#: ../../pyvista/CONTRIBUTING.rst:2304
+#: ../../pyvista/CONTRIBUTING.rst:2311
 msgid ""
 "GPU enabled runs should use the ``ubuntu-24.04-self-hosted-gpu`` labels. "
 "Runners using this label will receive a minimum of 2 CPUs and at maximum 8 "
